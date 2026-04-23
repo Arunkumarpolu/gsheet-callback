@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Google Auth Callback</title>
+</head>
+<body>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+
+  if (window.opener && code) {
+    window.opener.postMessage({
+      type: "GOOGLE_AUTH_CODE",
+      code: code
+    }, "*");
+  }
+
+  window.close();
+</script>
+</body>
+</html>
